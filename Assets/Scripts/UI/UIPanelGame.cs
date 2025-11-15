@@ -37,12 +37,12 @@ public class UIPanelGame : MonoBehaviour,IMenu
     
     private void OnClickAutoplay()
     {
-        m_mngr.StartAutoplay(true); // true = win goal
+        m_mngr.StartAutoplay(true);
     }
     
     private void OnClickAutoLose()
     {
-        m_mngr.StartAutoplay(false); // false = lose goal
+        m_mngr.StartAutoplay(false);
     }
 
     public void Setup(UIMainManager mngr)
@@ -54,13 +54,15 @@ public class UIPanelGame : MonoBehaviour,IMenu
     {
         this.gameObject.SetActive(true);
         
-        // Always hide autoplay buttons when entering game screen
         if (btnAutoplay) btnAutoplay.gameObject.SetActive(false);
         if (btnAutoLose) btnAutoLose.gameObject.SetActive(false);
     }
 
     public void Hide()
     {
+        if (btnAutoplay) btnAutoplay.gameObject.SetActive(true);
+        if (btnAutoLose) btnAutoLose.gameObject.SetActive(true);
+        
         this.gameObject.SetActive(false);
     }
 }

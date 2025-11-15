@@ -53,12 +53,12 @@ public class UIPanelMain : MonoBehaviour, IMenu
     
     private void OnClickAutoplay()
     {
-        m_mngr.StartAutoplay(true); // true = win goal
+        m_mngr.StartAutoplay(true);
     }
     
     private void OnClickAutoLose()
     {
-        m_mngr.StartAutoplay(false); // false = lose goal
+        m_mngr.StartAutoplay(false);
     }
     
     private void OnClickTimeAttack()
@@ -70,7 +70,29 @@ public class UIPanelMain : MonoBehaviour, IMenu
     {
         this.gameObject.SetActive(true);
         
-        // Always show autoplay buttons when returning to home screen
+        StartCoroutine(ShowAutoplayButtons());
+    }
+
+    private IEnumerator ShowAutoplayButtons()
+    {
+        yield return null;
+        
+        if (btnAutoplay) btnAutoplay.gameObject.SetActive(true);
+        if (btnAutoLose) btnAutoLose.gameObject.SetActive(true);
+        
+        UIPanelGame gamePanel = FindObjectOfType<UIPanelGame>();
+        if (gamePanel != null)
+        {
+            GameObject autoplayBtn = GameObject.Find("ButtonAutoplay");
+            GameObject autoLoseBtn = GameObject.Find("ButtonAutoLose");
+            
+            if (autoplayBtn != null) autoplayBtn.SetActive(true);
+            if (autoLoseBtn != null) autoLoseBtn.SetActive(true);
+        }
+    }
+
+    private void OnEnable()
+    {
         if (btnAutoplay) btnAutoplay.gameObject.SetActive(true);
         if (btnAutoLose) btnAutoLose.gameObject.SetActive(true);
     }
