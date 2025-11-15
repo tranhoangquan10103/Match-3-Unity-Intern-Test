@@ -54,17 +54,9 @@ public class UIPanelGame : MonoBehaviour,IMenu
     {
         this.gameObject.SetActive(true);
         
-        // Hide autoplay buttons in Time Attack mode
-        if (m_mngr != null && m_mngr.IsTimeAttackMode())
-        {
-            if (btnAutoplay) btnAutoplay.gameObject.SetActive(false);
-            if (btnAutoLose) btnAutoLose.gameObject.SetActive(false);
-        }
-        else
-        {
-            if (btnAutoplay) btnAutoplay.gameObject.SetActive(true);
-            if (btnAutoLose) btnAutoLose.gameObject.SetActive(true);
-        }
+        // Always hide autoplay buttons when entering game screen
+        if (btnAutoplay) btnAutoplay.gameObject.SetActive(false);
+        if (btnAutoLose) btnAutoLose.gameObject.SetActive(false);
     }
 
     public void Hide()

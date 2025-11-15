@@ -69,6 +69,10 @@ public class UIPanelMain : MonoBehaviour, IMenu
     public void Show()
     {
         this.gameObject.SetActive(true);
+        
+        // Always show autoplay buttons when returning to home screen
+        if (btnAutoplay) btnAutoplay.gameObject.SetActive(true);
+        if (btnAutoLose) btnAutoLose.gameObject.SetActive(true);
     }
 
     public void Hide()
