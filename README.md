@@ -1,7 +1,9 @@
 Task 1: Re-skin
+    
     In the Unity Editor: I dragged and dropped the fishes' png files into each sprite section of each item
 
 Task 2: Change the gameplay
+    
     Files Added:
         - Assets/Scripts/Board/BottomCellArea.cs
     
@@ -15,6 +17,7 @@ Task 2: Change the gameplay
         - Assets/Scripts/UI/UIPanelWin.cs
 
 Task 3: Improve the gameplay
+    
     Files Modified:
         - Assets/Scripts/Board/Board.cs
         - Assets/Scripts/Board/BottomCellArea.cs
